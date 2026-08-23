@@ -1,0 +1,39 @@
+# MotionType Inspector-Controls -- Quelle der Wahrheit (CLAUDE.md Konventionen).
+# Geparst von tools/lib/yamlmini.py -- eingeschraenktes YAML-Subset, kein volles YAML.
+#
+# STATUS M0: Nur ein Platzhalter mit drei gut dokumentierten TextPlus-Basisparametern.
+# Bewusst KEINE Follower-/Stagger-/Style-Controls, solange S1/S2 aus ANFORDERUNGEN.md
+# §9 nicht in Resolve bestaetigt sind (CLAUDE.md Regel 1). Sobald die Spikes beantwortet
+# sind, wachsen hier die echten Tabs (Text/Animate/Style/Advanced aus ANFORDERUNGEN §3.4).
+#
+# CLAUDE.md Regel 2 gilt ab dem ersten echten Einsatz in einem Resolve-Projekt: Namen
+# unter "name:" werden dann nur noch angehaengt, nie umbenannt oder geloescht.
+
+macro_name: MotionType
+node_id: MT_MotionType
+core_node: MT_Core
+core_tool: TextPlus
+
+controls:
+  - name: MT_Text
+    label: Text
+    page: Text
+    source: StyledText
+    datatype: Text
+    default: "MotionType"
+
+  - name: MT_Font
+    label: Font
+    page: Text
+    source: Font
+    datatype: Text
+    default: "Open Sans"
+
+  - name: MT_FontSize
+    label: Size
+    page: Text
+    source: Size
+    datatype: Number
+    default: 0.08
+    min: 0.01
+    max: 0.5

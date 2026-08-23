@@ -1,0 +1,10 @@
+{
+  "$comment": "Platzhalter fuer M2 (ANFORDERUNGEN.md F2.5-F2.6). Noch nicht von tools/build.py verwendet -- M0 baut nur das Text-Platzhalter-Macro. Struktur wird definiert, sobald M1 steht und die tatsaechlichen Style-Inputs (Fill/Outline/Shadow, siehe F2.1-F2.4) aus S1-Ergebnissen feststehen.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["id", "label"],
+  "properties": {
+    "id": { "type": "string", "description": "Eindeutiger Style-Key, z.B. 'bold-pop'" },
+    "label": { "type": "string", "description": "Anzeigename im Style-Dropdown" }
+  }
+}
