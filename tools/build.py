@@ -28,10 +28,13 @@ from lib.fusiontable import LuaTable, dumps  # noqa: E402
 CONTROLS_YAML = REPO_ROOT / "src" / "macro" / "controls.yaml"
 DIST_DIR = REPO_ROOT / "dist"
 
-# Fusion-Datentyp -> (InstanceInput-DataType-Tag, UserControls INPID_InputControl)
-_DATATYPE_CONTROL = {
+# Fusion-Datentyp -> Standard-Widget (UserControls INPID_InputControl), ueberschreibbar
+# per "widget:" in controls.yaml (siehe MT_Font). "SliderControl" statt "Slider" korrigiert
+# nach Testrunde 1 -- ohne das "Control"-Suffix rendert Resolve das Feld kommentarlos gar
+# nicht (CLAUDE.md Regel 1: erfundener Name erzeugt keinen Fehler, nur ein leeres Feld).
+_DEFAULT_WIDGET = {
     "Text": "TextEditControl",
-    "Number": "Slider",
+    "Number": "SliderControl",
 }
 
 
@@ -56,7 +59,7 @@ def load_controls(path: Path) -> dict:
         if ctrl["name"] in seen_names:
             raise BuildError(f"controls.yaml: Control-Name '{ctrl['name']}' ist doppelt definiert")
         seen_names.add(ctrl["name"])
-        if ctrl["datatype"] not in _DATATYPE_CONTROL:
+        if ctrl["datatype"] not in _DEFAULT_WIDGET:
             raise BuildError(f"controls.yaml: unbekannter datatype '{ctrl['datatype']}' bei {ctrl['name']}")
     if not data["node_id"].startswith("MT_"):
         raise BuildError(f"controls.yaml: node_id '{data['node_id']}' muss mit MT_ beginnen (CLAUDE.md Regel 6)")
@@ -88,7 +91,8 @@ def build_macro_table(data: dict) -> LuaTable:
         entry = LuaTable()
         entry.set("LINKID_DataType", ctrl["datatype"])
         entry.set("LINKS_Name", ctrl["label"])
-        entry.set("INPID_InputControl", _DATATYPE_CONTROL[ctrl["datatype"]])
+        widget = ctrl.get("widget") or _DEFAULT_WIDGET[ctrl["datatype"]]
+        entry.set("INPID_InputControl", widget)
         entry.set("ICS_ControlPage", ctrl["page"])
         entry.set("INP_Default", ctrl["default"])
         if "min" in ctrl:
