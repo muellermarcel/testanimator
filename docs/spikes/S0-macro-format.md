@@ -35,3 +35,17 @@ laedt.
 - Screenshot oder Text der Konsole, falls ein Fehler auftaucht.
 - Falls es laedt, aber ohne Labels/Tabs: das reicht mir, um den `UserControls`-Teil in
   `build.py` gezielt zu korrigieren, statt weiter zu raten.
+
+## Ergebnis (Testrunden 1-2, Resolve 21 Studio, Fedora)
+
+Grundstruktur **bestaetigt**: Titel erscheint in der Library, laedt sich auf die Timeline,
+Inspector zeigt Text/Font/Size mit lesbaren Labels im Tab "Text". `INPID_InputControl`
+braucht das Suffix `Control` (`SliderControl`, nicht `Slider`) — sonst rendert Resolve das
+Feld kommentarlos gar nicht. `FontControl` als Widget-Name fuer MT_Font war ein bestaetigter
+Fehlschlag (Feld danach unbedienbar), zurueckgesetzt auf `TextEditControl`.
+
+Offen: Der gerenderte Text wirkt sichtbar pixeliger als ein normaler Resolve-Text+-Titel,
+auch bei Viewer-Qualitaet "Full". Font-Aufloesung als Ursache ausgeschlossen (`fc-list`
+zeigt "Open Sans" sauber installiert). Naechster Schritt: `MT_Core` vs. frischer Text+-Node
+per Fusion-Copy (Strg+C -> Text) diffen, um die tatsaechlich abweichenden Inputs zu finden,
+statt weiter zu raten.
