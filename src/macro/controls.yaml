@@ -11,13 +11,15 @@
 #
 # Testrunde 1 (Mensch, in Resolve 21 Studio auf Fedora): Macro laedt, Titel liegt auf der
 # Timeline, Text-Feld funktioniert. Zwei Korrekturen aus dem Feedback:
-#   - MT_Font kriegt jetzt "widget: FontControl" statt des generischen TextEditControl
-#     (vorher: freies Textfeld statt Font-Dropdown). Konfidenz weiterhin niedrig -- naechster
-#     Test zeigt, ob "FontControl" der richtige Name ist.
-#   - MT_FontSize fehlte komplett im Inspector. Ursache vermutlich: INPID_InputControl hiess
-#     "Slider" statt "SliderControl" -- alle anderen Controls folgen dem Muster "<Name>Control"
-#     (TextEditControl hat sichtbar funktioniert). Jetzt korrigiert, siehe tools/build.py
-#     _DEFAULT_WIDGET.
+#   - MT_FontSize fehlte komplett im Inspector. Ursache: INPID_InputControl hiess "Slider"
+#     statt "SliderControl" -- alle anderen Controls folgen dem Muster "<Name>Control"
+#     (TextEditControl hat sichtbar funktioniert). Korrigiert, siehe tools/build.py
+#     _DEFAULT_WIDGET. BESTAETIGT in Testrunde 2: Size ist jetzt sichtbar.
+#   - MT_Font Versuch 1 (widget: FontControl) BESTAETIGT FALSCH in Testrunde 2: Feld liess
+#     sich danach ueberhaupt nicht mehr bedienen. Zurueckgesetzt auf das bekannt
+#     funktionierende TextEditControl (Freitext statt Dropdown -- Komfort ist fuer M0
+#     zweitrangig). Ein echter Font-Picker-Widget-Name ist damit weiterhin offen, aber kein
+#     Blocker fuer M0.
 
 macro_name: MotionType
 node_id: MT_MotionType
@@ -37,7 +39,6 @@ controls:
     page: Text
     source: Font
     datatype: Text
-    widget: FontControl
     default: "Open Sans"
 
   - name: MT_FontSize
